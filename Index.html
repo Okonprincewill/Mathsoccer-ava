@@ -11,7 +11,7 @@
 <meta name="apple-touch-fullscreen" content="yes">
     <title>Mathsoccer - AI does the math. You score the goals.</title>
 
-<meta name="description" content="The world's first balance simulation and factor handoff system based on the law of imbalance. AI does the math. You do the balance.">
+<meta name="description" content="A fun way of practicing 6 foundational math topics in less than 10 seconds. AI does the math. You decide the move.">
 
 <meta name="robots" content="index, follow">
 
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Mathsoccer",
-  "description": "The world's first balance simulation and factor handoff system based on the law of imbalance. AI does the math. You do the balance.",
+  "description": "A fun way of practicing 6 foundational math topics in less than 10 seconds. AI does the math. You decide the move.",
   "url": "https://okonprincewill.github.io/Mathsoccer-ava/",
   "applicationCategory": "Game",
   "operatingSystem": "All",
@@ -9659,18 +9659,18 @@ if (l < 1) {
                 cell.x === positions[3].x &&
                 cell.x + 3 === blockingButton.x && cell.x + 3 === anyBut.x &&
                 (isDown
-                    ? cell.y + 3 > blockingButton.y && cell.y + 3 < anyBut.y
-                    : cell.y + 3 < blockingButton.y && cell.y + 3 > anyBut.y) &&
+                    ? cell.y + 3 < blockingButton.y && cell.y + 3 < anyBut.y
+                    : cell.y + 3 > blockingButton.y && cell.y + 3 > anyBut.y) &&
                 factorCanReach(cell.id, vulFac)
             );
             // Is compAns between the blocker and the mid button?
             const isCompAnsBetween =
 compAns.x === positions[3].x &&
-                compAns.x + 3 === blockingButton.x && compAns.x+ 3 === anyBut.x &&
+                compAns.x + 3 === blockingButton.x && compAns.x+ 3 === anyNum.x &&
                 
 (isDown) ?
-                (compAns.y + 3 > blockingButton.y && compAns.y + 3 < anyBut.y) :
-                (compAns.y + 3 < blockingButton.y && compAns.y + 3 > anyBut.y);
+                (compAns.y + 3 > blockingButton.y && compAns.y + 3 < anyNum.y) :
+                (compAns.y + 3 < blockingButton.y && compAns.y + 3 > anyNum.y);
 
             if (isCompAnsBetween && anyNum) {
 
@@ -9923,7 +9923,18 @@ if (yellowSquare5 && yellowSquare5.occupancy === 'yes') {
                 goalDir[dir][0] && goalDir[dir][0].col === ownColor &&
                 goalDir[dir][1] && goalDir[dir][1].col === opponentColor;
 
-            if ((!canBlock || oppBehindGoalBlocker) && l < 1) {
+            // ✅ NEW: check if blockVulForYellow5 is linked to an own button
+            const blockVulDir5 = categorizeButtonsByDirection(blockVulForYellow5);
+            let blockVulLinkedToOwn5 = false;
+            for (const d of directionsToCheck) {
+                const candidate = blockVulDir5 && blockVulDir5[d] && blockVulDir5[d][0];
+                if (candidate && candidate.col === ownColor) {
+                    blockVulLinkedToOwn5 = true;
+                    break;
+                }
+            }
+            
+         if ((!blockVulLinkedToOwn5 || !canBlock || oppBehindGoalBlocker) && l < 1) {
                 exposeCollinearThreat(yellowSquare5);
                 exemptButtons.add(yellowButton5);
                 logExemptedButton(yellowButton5.id, "occupying " + positions[5].id);
@@ -13831,10 +13842,10 @@ function showLandingPage() {
     // BOARD 1 - TOP
 draw3DBoard(ctx, 30, 192, 300, 70, 4, '#2E8B57', '#1e4d33', '#CFC', '#A8D5A8');
 ctx.fillStyle='black'; ctx.font='bold 14px fantasy, papyrus'; ctx.textAlign='center'; ctx.textBaseline='middle';
-ctx.fillText("The world's first balance simulation ", 180, 206);
-ctx.fillText("system based on the law of imbalance.", 180, 226);
-ctx.fillText("AI does the math. You watch the balance.", 180, 246);
-
+ctx.fillText("A fun way of practicing 6 foundational ", 180, 206);
+ctx.fillText("math topics in less than 10 seconds.", 180, 226);
+ctx.fillText("AI does the math. You decide the move. ", 180, 246);
+  
 // BOARD 2 - MIDDLE
 draw3DBoard(ctx, 30, 337, 300, 70, 4, '#2E8B57', '#1e4d33', '#CFC', '#A8D5A8');
 ctx.fillStyle='black'; ctx.font='bold 14px fantasy, papyrus'; ctx.textAlign='center'; ctx.textBaseline='middle';

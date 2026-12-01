@@ -1,7 +1,7 @@
 // MathSoccer Service Worker
 // Mathsoccer repo - offline PWA version
 
-const CACHE_NAME = 'mathsoccer-v15-audio';
+const CACHE_NAME = 'mathsoccer-v19-audio';
 
 const APP_ROOT = '/Mathsoccer-ava/';
 

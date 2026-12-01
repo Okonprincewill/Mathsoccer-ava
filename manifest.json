@@ -1,8 +1,8 @@
 {
   "id": "/Mathsoccer-ava/",
-  "name": "Mathsoccer - AI does the math. You watch the balance.",
+  "name": "Mathsoccer - AI does the math. You decide the move.",
   "short_name": "Mathsoccer",
-  "description": "The world's first balance simulation and factor handoff system based on the law of imbalance. AI does the math. You watch the balance.",
+  "description": "A fun way of practicing 6 mathematics topics in every single game move. AI does the math. You decide the move.",
   "start_url": "/Mathsoccer-ava/",
   "scope": "/Mathsoccer-ava/",
   "display": "standalone",
